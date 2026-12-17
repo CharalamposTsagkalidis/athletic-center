@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.BorderPane?>
+<!--create main panel-->
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.athleticcenter.athleticcenter.MainController"
+            prefWidth="700"
+            prefHeight="1100">
+
+<left>
+    <VBox spacing="20" prefWidth = "200" style="-fx-background-color: #1e293b; -fx-padding: 20;">
+        <Label text="ATHLETIC CENTER" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"> </Label>
+        <Button text="Dashboard" onAction="#showDashboard" maxWidth="Infinity"/>
+        <Button text="Facilities" onAction="#showFacilities" maxWidth="Infinity"/>
+        <Button text="Bookings" onAction="#showBookings" maxWidth="Infinity"/>
+        <Button text="Pricing" onAction="#showPricing" maxWidth="Infinity"/>
+        <Button text="Reports" onAction="#showReports" maxWidth="Infinity"/>
+    </VBox>
+</left>
+
+    <top>
+        <HBox spacing="15"
+              style="-fx-padding: 20; -fx-background-color: #f1f5f9;">
+
+            <Label text="Administration Panel"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Administrator"/>
+
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="contentArea"
+                   style="-fx-padding: 25;"/>
+    </center>
+</BorderPane>

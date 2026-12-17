@@ -1,0 +1,61 @@
+
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.athleticcenter.athleticcenter.FacilityController"
+      style="-fx-padding: 25;">
+
+    <VBox spacing="5">
+        <Label text="Sports Facilities"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Label text="Manage the sports facilities of your center."
+               style="-fx-text-fill: gray;"/>
+    </VBox>
+
+    <HBox spacing="15">
+        <VBox spacing="5">
+            <Label text="Total Facilities"/>
+            <Label fx:id="totalFacilitiesLabel" text="0"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Available"/>
+            <Label fx:id="availableFacilitiesLabel" text="0"/>
+        </VBox>
+    </HBox>
+
+    <TableView fx:id="facilityTable"
+               prefHeight="350"
+                maxHeight="350">
+
+        <columns>
+            <TableColumn fx:id="codeColumn"
+                         text="Code"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="typeColumn"
+                         text="Type"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="indoorColumn"
+                         text="Indoor"
+                         prefWidth="100"/>
+        </columns>
+
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="+ Add Facility"
+                onAction="#onAddFacility"/>
+
+        <Button text="Remove Selected"
+                onAction="#onRemoveFacility"/>
+    </HBox>
+
+</VBox>
