@@ -4,13 +4,13 @@ import com.example.athleticcenter.athleticcenter.domain.SportCenter;
 import com.example.athleticcenter.athleticcenter.domain.SportFacility;
 import com.example.athleticcenter.athleticcenter.helper.CourtType;
 import com.example.athleticcenter.athleticcenter.service.SportCenterService;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
 
 public class FacilityController {
 
@@ -39,6 +39,18 @@ public class FacilityController {
         @FXML
         private TableColumn<SportFacility, String> indoorColumn;
 
+        @FXML
+        private VBox addFacilityForm;
+
+        @FXML
+        private TextField facilityCodeField;
+
+        @FXML
+        private ComboBox<CourtType> facilityTypeCombo;
+
+        @FXML
+        private ComboBox<Boolean> indoorComboBox;
+
         public void setService(SportCenterService service){
             this.service = service;
             refreshTable();
@@ -51,34 +63,44 @@ public class FacilityController {
     @FXML
     public void initialize() {
 
-        codeColumn.setCellValueFactory(
-                new PropertyValueFactory<>("courtCode")
+        codeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(
+                        data.getValue().getCourtCode()
+                )
         );
 
-        typeColumn.setCellValueFactory(
-                new PropertyValueFactory<>("type")
+        typeColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(
+                        data.getValue().getType().toString()
+                )
         );
 
-        indoorColumn.setCellValueFactory(
-                new PropertyValueFactory<>("indoor")
+        indoorColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(
+                        data.getValue().isIndoor() ? "Yes" : "No"
+                )
         );
 
         facilityTable.setItems(facilities);
-    }
+
+        facilityTypeCombo.getItems().setAll(CourtType.values());
+
+        indoorComboBox.getItems().setAll(
+                true,
+                false
+        );
+        }
 
     private void refreshTable() {
         facilities.setAll(service.getFacilities());
-    }
+        totalFacilitiesLabel.setText("Total Facilities: " + facilities.size());
+        }
 
     @FXML
     private void onAddFacility() {
 
-        SportFacility facility =
-                new SportFacility("T1", CourtType.TENNIS, true);
-
-        service.addFacility(facility);
-
-        refreshTable();
+        addFacilityForm.setVisible(true);
+        addFacilityForm.setManaged(true);
     }
 
     @FXML
@@ -91,6 +113,39 @@ public class FacilityController {
             service.removeFacility(selected);
             refreshTable();
         }
+    }
+
+    @FXML
+    private void onSaveFacility() {
+            String code = facilityCodeField.getText();
+            CourtType type = facilityTypeCombo.getValue();
+            Boolean indoor = indoorComboBox.getValue();
+        if (code == null || code.isBlank()
+                || type == null
+                || indoor == null) {
+
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Please fill in all fields.");
+            alert.showAndWait();
+            return;
+        }
+        SportFacility facility =
+                new SportFacility(code, type, indoor);
+
+        service.addFacility(facility);
+
+        refreshTable();
+
+        onCancelAddFacility();
+    }
+
+    @FXML
+    private void onCancelAddFacility() {
+            addFacilityForm.setVisible(false);
+            addFacilityForm.setManaged(false);
+            facilityCodeField.clear();
+            facilityTypeCombo.setValue(null);
+            indoorComboBox.setValue(null);
     }
 
 //        @FXML

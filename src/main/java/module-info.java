@@ -14,4 +14,6 @@ module com.example.athleticcenter.athleticcenter {
     opens com.example.athleticcenter.athleticcenter to javafx.fxml;
     exports com.example.athleticcenter.athleticcenter;
     exports com.example.athleticcenter.athleticcenter.domain;
+    exports com.example.athleticcenter.athleticcenter.helper;
+    exports com.example.athleticcenter.athleticcenter.service;
 }

@@ -50,6 +50,45 @@
 
     </TableView>
 
+    <VBox fx:id="addFacilityForm"
+          spacing="10"
+          visible="false"
+          managed="false"
+          style="-fx-padding: 15;
+                 -fx-background-color: #f4f4f4;
+                 -fx-background-radius: 8;">
+
+        <Label text="Add New Facility"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+
+            <TextField fx:id="facilityCodeField"
+                       promptText="Facility Code"/>
+
+            <ComboBox fx:id="facilityTypeCombo"
+                      promptText="Select Type"
+                      prefWidth="160"/>
+
+            <ComboBox fx:id="indoorComboBox"
+                      promptText="Indoor / Outdoor"
+                      prefWidth="150"/>
+
+        </HBox>
+
+        <HBox spacing="10">
+
+            <Button text="Save Facility"
+                    onAction="#onSaveFacility"/>
+
+            <Button text="Cancel"
+                    onAction="#onCancelAddFacility"/>
+
+        </HBox>
+
+    </VBox>
+
     <HBox spacing="10">
         <Button text="+ Add Facility"
                 onAction="#onAddFacility"/>

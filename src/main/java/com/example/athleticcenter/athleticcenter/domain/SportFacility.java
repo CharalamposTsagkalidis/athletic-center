@@ -8,7 +8,6 @@ import java.util.List;
 
 public class SportFacility {
 
-
     private CourtType type;
     private PoolType poolType;
     private List<String> fitnessRoom;
